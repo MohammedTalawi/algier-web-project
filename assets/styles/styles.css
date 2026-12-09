@@ -1,0 +1,438 @@
+/* =========================
+   RESET + BOX MODEL
+   ========================= */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* =========================
+   VARIABLES
+========================= */
+:root {
+    font-size: 1.1rem;
+    line-height: 1.4;
+    font-family: Arial, Helvetica, sans-serif;
+
+    --clr-main: hsl(240 50% 20%);
+    --clr-secondary: hsl(200 70% 50%);
+    --clr-accent: hsl(10 80% 45%);
+    --clr-bg: hsl(0 0% 96%);
+    --clr-text: hsl(0 0% 15%);
+    --clr-border: hsl(0 0% 75%);
+    --clr-light: hsl(0 0% 100%);
+    --radius: 0.5rem;
+    --space: 1rem;
+    --scroll-padding: 8rem;
+}
+
+/* =========================
+   BASE
+========================= */
+body {
+    margin: 0;
+    background: var(--clr-bg);
+    color: var(--clr-text);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--scroll-padding);
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: var(--space);
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24em), 1fr));
+    gap: var(--space);
+}
+
+main > h2,
+main > form,
+main > table {
+    grid-column: 1 / -1;
+}
+
+header,
+footer {
+    background: var(--clr-main);
+    color: var(--clr-light);
+    padding: 1.5rem;
+    text-align: center;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+h1 {
+    font-size: 2rem;
+}
+
+h2,
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    max-width: 70ch;
+}
+
+/* CLASS SELECTOR */
+.head-line {
+    text-transform: uppercase;
+    letter-spacing: 0.05rem;
+}
+
+/* PSEUDO ELEMENT */
+p::selection {
+    background-color: hsl(60 100% 80%);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+nav ul {
+    padding: 0;
+    list-style: none;
+
+    display: flex;
+    flex-flow: row wrap;
+    justify-content: center;
+    gap: var(--space);
+}
+
+nav li {
+    flex: 0 1 12em;
+    text-align: center;
+}
+
+nav a {
+    color: var(--clr-secondary);
+    text-decoration: none;
+    display: block;
+}
+
+nav a:hover {
+    color: var(--clr-accent);
+}
+
+a:visited {
+    color: hsl(260 40% 40%);
+}
+
+/* =========================
+   CONTENT BOXES
+========================= */
+article,
+form,
+fieldset,
+figure {
+    background: var(--clr-light);
+    border: 1px solid var(--clr-border);
+    padding: var(--space);
+    border-radius: var(--radius);
+}
+
+/* CHILD SELECTOR */
+main > article {
+    box-shadow: 0 0.1rem 0.4rem hsl(0 0% 0% / 0.08);
+}
+
+/* ATTRIBUTE SELECTOR */
+[title] {
+    text-decoration: underline;
+}
+
+/* ID SELECTOR */
+#info {
+    border-left: 0.4rem solid var(--clr-secondary);
+}
+
+/* =========================
+   FORM
+========================= */
+
+
+label {
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    max-width: 500px;
+    padding: 0.5rem;
+    border: 1px solid var(--clr-border);
+    border-radius: 0.3rem;
+}
+
+#vorname {
+    border-left: 0.4rem solid var(--clr-secondary);
+}
+
+input:hover,
+textarea:hover,
+select:hover {
+    border-color: var(--clr-secondary);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: 0.2rem solid var(--clr-secondary);
+}
+
+input:required {
+    border-left: 0.4rem solid var(--clr-accent);
+}
+
+form.formular-geprueft input:invalid,
+form.formular-geprueft textarea:invalid,
+form.formular-geprueft select:invalid {
+    border-color: red;
+}
+
+
+input[type="submit"],
+input[type="reset"] {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--clr-main);
+    color: var(--clr-light);
+    cursor: pointer;
+    margin-right: 0.5rem;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    opacity: 0.8;
+}
+/* =========================
+   TABLE
+========================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--clr-light);
+}
+
+th,
+td {
+    border: 1px solid var(--clr-border);
+    padding: 0.5rem;
+}
+
+th {
+    background: var(--clr-main);
+    color: var(--clr-light);
+    text-align: left;
+}
+
+tbody tr:nth-of-type(odd) {
+    background: hsl(0 0% 90%);
+}
+
+/* =========================
+   IMAGES
+========================= */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    display: block;
+}
+
+figure {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+figcaption {
+    font-size: 0.9rem;
+    margin: 0;
+    padding: 0.5rem;
+
+    position: absolute;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+
+    background: hsl(0 0% 0% / 0.55);
+    color: white;
+    border-radius: var(--radius);
+}
+/* =========================
+   FLEXBOX LAYOUT
+========================= */
+
+#sehenswuerdigkeiten {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--space);
+}
+
+#sehenswuerdigkeiten h2 {
+    flex: 1 1 100%;
+}
+
+#sehenswuerdigkeiten article {
+    flex: 1 1 18em;
+}
+
+#bilder {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--space);
+}
+
+#bilder h2 {
+    flex: 1 1 100%;
+}
+
+#bilder figure {
+    flex: 1 1 15em;
+}
+
+form {
+    display: flex;
+    flex-flow: column nowrap;
+    gap: var(--space);
+}
+
+fieldset {
+    display: flex;
+    flex-flow: row wrap;
+    gap: var(--space);
+}
+
+fieldset > div {
+    flex: 1 1 16em;
+}
+.form-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+/* =========================
+   MEDIA QUERIES
+========================= */
+
+/* Kleine Bildschirme */
+@media screen and (max-width: 40em) {
+    header {
+        position: static;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    main {
+        margin: 1rem auto;
+    }
+}
+
+/* Druckansicht */
+@media print {
+    header,
+    nav,
+    form,
+    footer {
+        display: none;
+    }
+
+    main {
+        display: block;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    article,
+    figure,
+    table {
+        border: none;
+        box-shadow: none;
+    }
+
+    a::after {
+        content: " (" attr(href) ")";
+    }
+}
+
+/* =========================
+   JAVASCRIPT-KLASSEN
+========================= */
+
+.bild-aktiv {
+    outline: 0.2rem solid black;
+    cursor: pointer;
+}
+
+.titel-aktiv {
+    color: var(--clr-accent);
+}
+
+.tabelle-aktiv {
+    outline: 0.2rem solid var(--clr-accent);
+}
+
+.footer-aktiv {
+    background: lightgray;
+    color: var(--clr-text);
+}
+
+.feld-aktiv {
+    background: hsl(0 0% 94%);
+}
+
+.textfeld {
+    min-height: 8rem;
+}
+
+.absatz-aktiv {
+    background: hsl(60 100% 85%);
+    font-size: 1.1em;
+    padding: 0.5rem;
+    border-radius: var(--radius);
+}
+
+.bild-text {
+    background: hsl(200 70% 95%);
+    border-left: 0.4rem solid var(--clr-secondary);
+    padding: 0.5rem;
+    margin-top: 0.8rem;
+    border-radius: var(--radius);
+    text-align: left;
+}
+
+.bild-gewechselt {
+    outline: 0.2rem solid var(--clr-secondary);
+}
+
+.invalid {
+    color: red;
+    font-weight: bold;
+    margin: 0.3rem 0 0;
+}
+
+.success {
+    color: green;
+    font-weight: bold;
+    margin-top: 1rem;
+}

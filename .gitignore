@@ -1,0 +1,6 @@
+.codex/
+.vscode/
+.agents/
+anwender_angaben.txt
+.env
+.env.*

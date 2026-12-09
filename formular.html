@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formular zu Algier</title>
+    <link rel="stylesheet" href="assets/styles/styles.css">
+    <script src="assets/scripts/script.js" defer></script>
+
+</head>
+
+<body>
+
+    <header>
+        <h1 class="head-line">Formular zu Algier</h1>
+        <p>Teilen Sie uns Ihre Meinung zur Webseite über Algier mit.</p>
+        <nav aria-label="Hauptnavigation">
+            <a href="index.html">Zurück zur Hauptseite</a>
+        </nav>
+    </header>
+
+    <main>
+        <form action="datenverarbeitung.php" method="post" aria-label="Feedbackformular zu Algier" novalidate>
+
+            <div>
+                <label for="vorname">Vorname:</label><br>
+                <input
+                     type="text"
+                     id="vorname"
+                     name="vorname"
+                     required
+                     minlength="2"
+                     maxlength="30"
+                     pattern="[A-Za-zÄÖÜäöüß\- ]{2,30}"
+                     aria-describedby="vorname-hilfe">
+                <br>
+                <small id="vorname-hilfe">Bitte nur Buchstaben, Leerzeichen oder Bindestriche eingeben.</small>
+            </div>
+
+            <div>
+                <label for="nachname">Nachname:</label><br>
+                <input
+                    type="text"
+                    id="nachname"
+                    name="nachname"
+                    required
+                    minlength="2"
+                    maxlength="30"
+                    pattern="[A-Za-zÄÖÜäöüß\- ]{2,30}"
+                    aria-describedby="nachname-hilfe">
+                <br>
+                <small id="nachname-hilfe">Bitte nur Buchstaben, Leerzeichen oder Bindestriche eingeben.</small>
+            </div>
+
+            <div>
+                <label for="email">E-Mail:</label><br>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    maxlength="50"
+                    placeholder="name@beispiel.de">
+            </div>
+
+            <div>
+                <label for="telefon">Handynummer:</label><br>
+                <input
+                    type="tel"
+                    id="telefon"
+                    name="telefon"
+                    pattern="[0-9+\s]{6,20}"
+                    placeholder="+49 123 456789"
+                    aria-describedby="telefon-hilfe">
+                <br>
+                <small id="telefon-hilfe">Bitte geben Sie nur Zahlen, Leerzeichen oder ein Pluszeichen ein.</small>
+            </div>
+
+            <div>
+                <label for="plz">Postleitzahl:</label><br>
+                <input
+                    type="text"
+                    id="plz"
+                    name="plz"
+                    maxlength="5"
+                    size="5"
+                    pattern="[0-9]{5}"
+                    aria-describedby="plz-hilfe">
+                <br>
+                <small id="plz-hilfe">Bitte eine fünfstellige Postleitzahl eingeben.</small>
+            </div>
+
+            <fieldset>
+                <legend>Wie möchten Sie eine Rückmeldung erhalten?</legend>
+
+                <input type="radio" id="kontakt-email" name="kontaktart" value="email" >
+                <label for="kontakt-email">E-Mail</label><br>
+
+                <input type="radio" id="kontakt-telefon" name="kontaktart" value="telefon">
+                <label for="kontakt-telefon">Telefon</label>
+            </fieldset>
+
+            <br>
+
+            <fieldset>
+                <legend>Welche Themen zu Algier interessieren Sie besonders?</legend>
+
+                <input type="checkbox" id="geschichte" name="interessen[]" value="geschichte">
+                <label for="geschichte">Geschichte</label><br>
+
+                <input type="checkbox" id="kultur" name="interessen[]" value="kultur">
+                <label for="kultur">Kultur</label><br>
+
+                <input type="checkbox" id="sehenswuerdigkeiten" name="interessen[]" value="sehenswuerdigkeiten">
+                <label for="sehenswuerdigkeiten">Sehenswürdigkeiten</label><br>
+
+                <input type="checkbox" id="architektur" name="interessen[]" value="architektur">
+                <label for="architektur">Architektur</label>
+            </fieldset>
+
+                <div>
+                <label for="bewertung">Wie bewerten Sie unsere Webseite?</label><br>
+                 <select name="bewertung" id="bewertung">
+                 <option value="sehrgut">Sehr gut</option>
+                 <option value="gut" selected>Gut</option>
+                 <option value="mittel">Mittel</option>
+                  <option value="schlecht">Schlecht</option>
+                  </select>
+                </div>
+
+            <div>
+                <label for="reisejahr">Wann (Monat und Jahr) möchten Sie Algier besuchen?</label><br>
+                <input type="month" id="reisejahr" name="reisejahr">
+            </div>
+
+            <div>
+                <label for="nachricht">Ihre Meinung zu Algier:</label><br>
+                <textarea
+                    id="nachricht"
+                    name="nachricht"
+                    rows="6"
+                    cols="40"
+                    required
+                    minlength="10"
+                    maxlength="500"
+                    placeholder="Schreiben Sie hier Ihre Meinung zur Seite oder zu Algier ..."
+                    aria-describedby="nachricht-hilfe"></textarea>
+                <br>
+                <small id="nachricht-hilfe">Hier können Sie Ihre Meinung oder Anregungen eintragen.</small>
+            </div>
+
+            <div>
+                <input type="submit" value="Absenden" aria-label="Formular absenden">
+                <input type="reset" value="Löschen" aria-label="Formular zurücksetzen">
+            </div>
+
+        </form>
+    </main>
+<footer>
+    <p>Erstellt von Mohammed Talawi</p>
+    <p>Projekt im Fach Internet-Technologie</p>
+</footer>
+
+
+</body>
+
+</html>
